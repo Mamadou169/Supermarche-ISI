@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISI Supermarket - Pro Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f4f6f8;
+            color: #333;
+        }
+        
+        /* Conteneur principal limité en largeur et centré */
+        .app-container {
+            max-width: 900px; 
+            margin: 40px auto;
+        }
+
+        .navbar-minimal {
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 15px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        /* Style des cartes (caisses) */
+        .caisse-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Animation UNIQUE au chargement de la page */
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-entrance {
+            animation: slideUpFade 0.6s ease-out forwards;
+        }
+
+        /* Animation au CLIC sur les boutons */
+        .btn-action {
+            transition: transform 0.1s;
+        }
+        .btn-action:active {
+            transform: scale(0.95); /* Le bouton s'enfonce au clic */
+        }
+
+        .status-dot {
+            height: 10px; width: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+        .dot-express { background-color: #10b981; } /* Vert pro */
+        .dot-standard { background-color: #3b82f6; } /* Bleu pro */
+    </style>
+</head>
+<body>
+
+    <nav class="navbar-minimal text-center mb-5">
+        <h5 class="mb-0 fw-bold text-secondary">SUPERMARKET <span class="text-primary">CORE</span></h5>
+    </nav>
+
+    <div class="container app-container animate-entrance">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h3 class="fw-bold mb-0">Contrôle des Caisses</h3>
+                <p class="text-muted small mb-0">Supervision en temps réel</p>
+            </div>
+            <button class="btn btn-dark btn-action px-4" onclick="ajouterClient()">
+                <i class="fas fa-plus me-2"></i>Nouveau Client
+            </button>
+        </div>
+
+        <div class="row g-4 mb-4" id="caisses-list">
+            </div>
+
+        <div class="bg-white border rounded p-4 d-flex justify-content-between align-items-center shadow-sm">
+            <div>
+                <span class="text-muted small text-uppercase fw-bold">Performance globale</span>
+                <h4 class="mb-0 text-primary fw-bold" id="total-servis">0 clients servis</h4>
+            </div>
+            <i class="fas fa-chart-line fa-2x text-muted opacity-50"></i>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
